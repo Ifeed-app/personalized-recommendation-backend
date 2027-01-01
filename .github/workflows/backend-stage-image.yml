@@ -53,6 +53,10 @@ jobs:
           - name: ml-inference
             context: ./services/recommendation-service/ml
             dockerfile: ./services/recommendation-service/ml/Dockerfile
+          
+          - name: db-migrations
+            context: .
+            dockerfile: ./infra/migrations/Dockerfile
 
     steps:
       - name: Checkout
