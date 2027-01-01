@@ -71,3 +71,15 @@ jobs:
               go build ./...
             )
           done < <(find . -name go.mod -not -path './.git/*' | sort)
+
+  stage-images:
+    name: Build and publish stage images
+    needs: go
+
+    if: github.event_name == 'push' && github.ref == 'refs/heads/development'
+
+    permissions:
+      contents: read
+      packages: write
+
+    uses: ./.github/workflows/backend-stage-images.yml
